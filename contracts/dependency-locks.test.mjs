@@ -7,12 +7,18 @@ import serverContract from './server-lock.contract.mjs';
 
 const readLock = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-test('overlay pins the allowed fixed version and rejects old versions or corrupted integrity', () => {
+test('overlay pins the fixed DOMPurify release with the existing Mermaid requirement and official distribution', () => {
   const result = inspectOverlayLock(readLock('../overlay-app/package-lock.json'));
   assert.equal(overlayContract.post(result), true);
   const old = structuredClone(result);
-  old.entry.version = '3.4.15';
+  old.entry.version = '3.4.17';
   assert.equal(overlayContract.post(old), false);
+  const changedParent = structuredClone(result);
+  changedParent.parentRange = '^3.4.18';
+  assert.equal(overlayContract.post(changedParent), false);
+  const staleDistribution = structuredClone(result);
+  staleDistribution.entry.resolved = 'https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz';
+  assert.equal(overlayContract.post(staleDistribution), false);
   const corrupt = structuredClone(result);
   corrupt.entry.integrity = 'sha512-invalid';
   assert.equal(overlayContract.post(corrupt), false);

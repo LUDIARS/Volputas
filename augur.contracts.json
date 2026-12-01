@@ -69,7 +69,7 @@
     },
     {
       "id": "C-1",
-      "criterion": "C-1 inspectOverlayLock(lock): dompurify 3.4.17 を mermaid の既存要求 ^3.3.3 内で固定し公開 registry の整合性情報を保持する",
+      "criterion": "C-1 inspectOverlayLock(lock): dompurify 3.4.18 を mermaid の既存要求 ^3.3.3 内で固定し公開 npm registry の配布 URL と integrity に一致させる",
       "symbol": "inspectOverlayLock",
       "file": "contracts/dependency-locks.mjs",
       "module": "contracts/overlay-lock.contract.mjs",

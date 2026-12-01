@@ -6,7 +6,7 @@
 
 継続対応: actio:ce9833a4-659b-46bd-a727-f1e29c350d6a / Revisor local PR #3599
 
-overlay の mermaid 11.17.2 が要求する dompurify `^3.3.3` は 3.4.17 を許容する。
+overlay の mermaid 11.17.2 が要求する dompurify `^3.3.3` は 3.4.18 を許容する。
 server の body-parser 1.20.8 が要求する qs `~6.16.0` は 6.16.2 を許容する。
 この二つの lock entry の version / resolved / integrity のみを更新する。
 公開 npm registry の版別メタデータを用い、親パッケージ・manifest・overrides は変更しない。
@@ -17,7 +17,7 @@ express 4.22.2 の qs 要求は `~6.15.1`（6.15.1 以上、6.16.0 未満）。
 
 ## 受け入れ条件
 
-C-1 inspectOverlayLock(lock): dompurify 3.4.17 を mermaid の既存要求 ^3.3.3 内で固定し公開 registry の整合性情報を保持する
+C-1 inspectOverlayLock(lock): dompurify 3.4.18 を mermaid の既存要求 ^3.3.3 内で固定し公開 npm registry の配布 URL と integrity に一致させる
 C-2 inspectServerLock(lock): body-parser 配下の qs だけを既存要求 ~6.16.0 内の 6.16.2 に固定し express の ~6.15.1 と qs 6.15.3 を維持する
 
 ## 検証計画
@@ -56,3 +56,13 @@ Augur contracts lint は findings 0 件。
 既存の `test-support` はアプリケーション用テスト共通土台を所有するため拡張せず、
 依存固定版の整合性という変更理由に沿って境界を定義する。
 今回の対応はドメイン定義と仕様参照のみで、テスト・インストール・サービス操作は実行しない。
+
+## 2026-12-02 の DOMPurify 更新
+
+関連: actio:d1c995b6-a3f1-4b74-951e-1025514590ab
+
+CVE-2026-140391 の修正版 3.4.18 に合わせ、overlay の DOMPurify エントリの
+version、resolved、integrity を[公開 npm registry の版別メタデータ](https://registry.npmjs.org/dompurify/3.4.18)
+から更新する。既存の Mermaid の要求と C-1 の検査を再利用する。回帰テストで旧版、
+親の要求変更、旧版の配布 URL、integrity の改変を拒否することを確認する。
+この更新を戻す場合は DOMPurify の三項目と C-1 の期待値を前の版に戻す。
